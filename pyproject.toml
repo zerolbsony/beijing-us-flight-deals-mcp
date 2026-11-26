@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beijing-us-flight-deals-mcp"
+version = "0.1.0"
+description = "MCP server for comparing lower-priced flights from Beijing to three US cities"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "fastmcp>=2.12,<3",
+  "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.11,<1"]
+
+[tool.setuptools]
+py-modules = ["server"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
