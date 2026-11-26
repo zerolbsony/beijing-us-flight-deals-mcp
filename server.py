@@ -13,7 +13,6 @@ from typing import Any
 import requests
 from fastmcp import FastMCP
 
-
 SERVER_NAME = "beijing-us-flight-deals"
 ORIGIN_CITY_CODE = "BJS"
 DESTINATIONS = {
@@ -110,7 +109,9 @@ class AmadeusClient:
                 message = json.dumps(detail, ensure_ascii=False)
             except (ValueError, AttributeError):
                 message = response.text[:500]
-            raise AmadeusAPIError(f"{operation} failed with HTTP {response.status_code}: {message}") from exc
+            raise AmadeusAPIError(
+                f"{operation} failed with HTTP {response.status_code}: {message}"
+            ) from exc
 
 
 def _make_client() -> AmadeusClient:
@@ -125,9 +126,7 @@ def _make_client() -> AmadeusClient:
     if environment not in {"test", "production"}:
         raise ValueError("AMADEUS_ENV must be either 'test' or 'production'.")
     base_url = (
-        "https://api.amadeus.com"
-        if environment == "production"
-        else "https://test.api.amadeus.com"
+        "https://api.amadeus.com" if environment == "production" else "https://test.api.amadeus.com"
     )
     return AmadeusClient(client_id, client_secret, base_url)
 
@@ -279,7 +278,9 @@ def search_best_fares(
         )
 
     client = _make_client()
-    search_days = [first_day + timedelta(days=offset) for offset in range((last_day - first_day).days + 1)]
+    search_days = [
+        first_day + timedelta(days=offset) for offset in range((last_day - first_day).days + 1)
+    ]
     search_jobs = [
         (destination_name, destination_code, departure_day)
         for destination_name, destination_code in DESTINATIONS.items()

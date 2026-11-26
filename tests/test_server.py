@@ -56,9 +56,7 @@ class SearchValidationTests(unittest.TestCase):
     def test_round_trip_requires_a_return_date_after_the_window(self) -> None:
         start = date.today() + timedelta(days=10)
         with self.assertRaisesRegex(ValueError, "return_date is required"):
-            server.search_best_fares(
-                start.isoformat(), start.isoformat(), trip_type="round_trip"
-            )
+            server.search_best_fares(start.isoformat(), start.isoformat(), trip_type="round_trip")
 
     def test_rejects_return_date_for_one_way_search(self) -> None:
         start = date.today() + timedelta(days=10)
